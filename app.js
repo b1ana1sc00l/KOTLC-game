@@ -1,164 +1,46 @@
-const welcomeScreen = document.querySelector("#welcome-screen");
-const creatorScreen = document.querySelector("#creator-screen");
-const savedScreen = document.querySelector("#saved-screen");
-const form = document.querySelector("#character-form");
-const ocFields = document.querySelector("#oc-fields");
-const canonFields = document.querySelector("#canon-fields");
-const statusMessage = document.querySelector("#status-message");
-let characterType = "oc";
-const $ = (selector) => document.querySelector(selector);
-
-function showScreen(screen) {
-  [welcomeScreen, creatorScreen, savedScreen].forEach((item) => item.classList.add("hidden"));
-  screen.classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-$("#begin-button").addEventListener("click", () => showScreen(creatorScreen));
-$("#back-button").addEventListener("click", () => showScreen(welcomeScreen));
-$("#edit-character").addEventListener("click", () => showScreen(creatorScreen));
-$("#restart-button").addEventListener("click", () => {
-  form.reset();
-  characterType = "oc";
-  document.querySelectorAll("[data-character-type]").forEach((button) => {
-    const selected = button.dataset.characterType === "oc";
-    button.classList.toggle("selected", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-  ocFields.classList.remove("hidden");
-  canonFields.classList.add("hidden");
-  $("#character-name").required = true;
-  $("#character-age").required = true;
-  updatePreview();
-  showScreen(welcomeScreen);
-});
-
-document.querySelectorAll("[data-character-type]").forEach((button) => {
-  button.addEventListener("click", () => {
-    characterType = button.dataset.characterType;
-    document.querySelectorAll("[data-character-type]").forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle("selected", selected);
-      item.setAttribute("aria-pressed", String(selected));
-    });
-    ocFields.classList.toggle("hidden", characterType !== "oc");
-    canonFields.classList.toggle("hidden", characterType !== "canon");
-    $("#character-name").required = characterType === "oc";
-    $("#character-age").required = characterType === "oc";
-    updatePreview();
-  });
-});
-
-function getCharacterFromForm() {
-  const data = new FormData(form);
-  if (characterType === "canon") {
-    return { type: "canon", name: String(data.get("canonCharacter") || "Sophie Foster"), age: "—", pronouns: "—", schoolYear: "—", home: "—", hairColour: "Silver", hairStyle: "Long wavy", eyeColour: "Blue", clothingStyle: "Everyday elven clothing" };
-  }
-  return {
-    type: "oc",
-    name: String(data.get("name") || "").trim(),
-    age: String(data.get("age") || ""),
-    birthday: String(data.get("birthday") || ""),
-    pronouns: String(data.get("pronouns") || "").trim(),
-    hairColour: String(data.get("hairColour") || ""),
-    hairStyle: String(data.get("hairStyle") || ""),
-    eyeColour: String(data.get("eyeColour") || ""),
-    clothingStyle: String(data.get("clothingStyle") || ""),
-    family: String(data.get("family") || "").trim(),
-    schoolYear: String(data.get("schoolYear") || ""),
-    home: String(data.get("home") || "").trim(),
-    personality: String(data.get("personality") || "").trim()
-  };
-}
-
-function applyAvatar(avatar, character) {
-  const hair = (character.hairColour || "Silver").toLowerCase();
-  const eyes = (character.eyeColour || "Blue").toLowerCase();
-  const clothing = (character.clothingStyle || "Everyday elven clothing").toLowerCase();
-  const hairMap = { silver:"#c7d2dc", blonde:"#e8ce83", "golden blonde":"#e7bd50", brown:"#79533d", "dark brown":"#493024", black:"#171923", red:"#a83d35", auburn:"#87452e", white:"#f0f0eb", blue:"#528acb", purple:"#8b6bc1" };
-  const eyeMap = { blue:"#62b5e8", green:"#64b98c", brown:"#855b3d", hazel:"#a68a4b", grey:"#a8b4c1", amber:"#d89b38", violet:"#a77cdb", silver:"#c5d8e2" };
-  const clothingMap = { "foxfire uniform":"#9eb5c7", "everyday elven clothing":"#547d8b", "formal / council attire":"#8272a6", "black swan-inspired outfit":"#344b58", "neverseen-inspired outfit":"#69465e", "travelling clothes":"#806b4d" };
-  avatar.style.setProperty("--hair-colour", hairMap[hair] || "#8b78a8");
-  avatar.style.setProperty("--eye-colour", eyeMap[eyes] || "#62b5e8");
-  avatar.style.setProperty("--clothing-colour", clothingMap[clothing] || "#547d8b");
-  avatar.dataset.hairStyle = (character.hairStyle || "Long wavy").toLowerCase().replaceAll(" ", "-");
-}
-
-function updatePreview() {
-  const character = getCharacterFromForm();
-  $("#preview-name").textContent = character.name || "Your character";
-  $("#preview-type").textContent = character.type === "canon" ? "Established character" : "Original character";
-  $("#preview-age").textContent = character.age || "—";
-  $("#preview-pronouns").textContent = character.pronouns || "—";
-  $("#preview-school").textContent = character.schoolYear || "—";
-  const levelSelect = $("#school-year");
-  const levelOption = levelSelect.options[levelSelect.selectedIndex];
-  const levelInfo = $("#school-level-info");
-  if (levelInfo && character.type === "oc") {
-    levelInfo.textContent = levelOption && levelOption.dataset.tier
-      ? levelOption.dataset.tier + " Tier · Typical ages " + levelOption.dataset.ages + " · " + levelOption.dataset.notes
-      : "Foxfire has six Basic levels and two Elite levels.";
-  }
-  $("#preview-home").textContent = character.home || "—";
-  applyAvatar($("#preview-avatar"), character);
-  const looks = [character.hairColour, character.hairStyle, character.eyeColour, character.clothingStyle].filter(Boolean);
-  $("#preview-appearance").textContent = looks.length ? looks.join(" · ") : "Choose appearance options to customise your character.";
-}
-
-function addDetail(container, label, value) {
-  if (!value) return;
-  const line = document.createElement("p");
-  const strong = document.createElement("strong");
-  strong.textContent = label + ": ";
-  line.append(strong, document.createTextNode(value));
-  container.append(line);
-}
-
-function showSavedCharacter(character) {
-  $("#saved-heading").textContent = "Welcome to the Lost Cities, " + character.name + ".";
-  $("#saved-description").textContent = character.type === "canon"
-    ? "You have chosen to play as " + character.name + ". This prototype saves your selection locally."
-    : "Your original character, " + character.name + ", has been created. Their profile is saved in this browser.";
-  applyAvatar($("#saved-avatar"), character);
-  const details = $("#saved-details");
-  details.replaceChildren();
-  addDetail(details, "Character", character.name);
-  addDetail(details, "Type", character.type === "canon" ? "Established character" : "Original character");
-  addDetail(details, "Age", character.age);
-  addDetail(details, "Birthday", character.birthday);
-  addDetail(details, "Pronouns", character.pronouns);
-  addDetail(details, "Hair", [character.hairColour, character.hairStyle].filter(Boolean).join(", "));
-  addDetail(details, "Eyes", character.eyeColour);
-  addDetail(details, "Clothing", character.clothingStyle);
-  addDetail(details, "Family", character.family);
-  addDetail(details, "Foxfire", character.schoolYear);
-  addDetail(details, "Home", character.home);
-  addDetail(details, "Personality", character.personality);
-}
-
-form.addEventListener("input", updatePreview);
-form.addEventListener("change", updatePreview);
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const character = getCharacterFromForm();
-  if (character.type === "oc" && (!character.name || !character.age)) {
-    statusMessage.textContent = "Add a character name and age before saving.";
-    return;
-  }
-  try { localStorage.setItem("beyondTheLostCities.character", JSON.stringify(character)); }
-  catch (error) { statusMessage.textContent = "This browser could not save the character. Check your browser storage settings."; return; }
-  showSavedCharacter(character);
-  showScreen(savedScreen);
-});
-
-updatePreview();
-try {
-  const saved = JSON.parse(localStorage.getItem("beyondTheLostCities.character") || "null");
-  if (saved && saved.type === "oc") {
-    for (const [key, value] of Object.entries(saved)) {
-      const field = form.elements.namedItem(key);
-      if (field && typeof value === "string") field.value = value;
-    }
-    updatePreview();
-  }
-} catch { /* Ignore unavailable or malformed local storage. */ }
+const $ = (s) => document.querySelector(s);
+const welcomeScreen=$("#welcome-screen"), creatorScreen=$("#creator-screen"), savedScreen=$("#saved-screen");
+const form=$("#character-form"), ocFields=$("#oc-fields"), canonFields=$("#canon-fields");
+let characterType="oc", draft=null, currentCategory="face";
+const appearance={skin:"#d8b99e",face:"oval",hairStyle:"long",hairColour:"#c7d2dc",hairName:"Silver",eyeColour:"#62b5e8",eyeName:"Blue",outfit:"everyday",outfitName:"Everyday elven clothing"};
+const levels={
+ "Level 1":{tier:"Basic",ages:"11–12",uniform:"Foxfire uniform · Level 1"},
+ "Level 2":{tier:"Basic",ages:"12–13",uniform:"Foxfire uniform · Level 2"},
+ "Level 3":{tier:"Basic",ages:"13–14",uniform:"Foxfire uniform · Level 3"},
+ "Level 4":{tier:"Basic",ages:"14–15",uniform:"Foxfire uniform · Level 4"},
+ "Level 5":{tier:"Basic",ages:"15–16",uniform:"Foxfire uniform · Level 5"},
+ "Level 6":{tier:"Basic",ages:"16–17",uniform:"Foxfire uniform · Level 6"},
+ "Level 7":{tier:"Elite",ages:"17–18",uniform:"Gold Elite uniform · Level 7"},
+ "Level 8":{tier:"Elite",ages:"18–19",uniform:"Silver Elite uniform · Level 8"}
+};
+const hairColours=[["Silver","#c7d2dc"],["Blonde","#e8ce83"],["Golden blonde","#e7bd50"],["Brown","#79533d"],["Dark brown","#493024"],["Black","#171923"],["Red","#a83d35"],["Auburn","#87452e"],["White","#f0f0eb"],["Blue","#528acb"],["Purple","#8b6bc1"]];
+const eyeColours=[["Blue","#62b5e8"],["Green","#64b98c"],["Brown","#855b3d"],["Hazel","#a68a4b"],["Grey","#a8b4c1"],["Amber","#d89b38"],["Violet","#a77cdb"],["Silver","#c5d8e2"]];
+const skinTones=[["Porcelain","#f1d8c5"],["Fair","#e5c2a5"],["Light","#d8b99e"],["Medium","#bd8d6d"],["Olive","#a97858"],["Deep","#80543f"],["Dark","#59392f"]];
+const hairstyles=[["Long","long"],["Wavy","wavy"],["Short","short"],["Curly","curly"],["Braided","braided"],["Ponytail","ponytail"],["Tousled","tousled"]];
+const faceShapes=[["Oval","oval"],["Round","round"],["Angular","angular"]];
+const outfits=[["Everyday elven clothing","everyday"],["Foxfire uniform","uniform"],["Formal / Council attire","formal"],["Black Swan-inspired outfit","blackswan"],["Neverseen-inspired outfit","neverseen"],["Travelling clothes","travel"]];
+function showScreen(screen){[welcomeScreen,creatorScreen,savedScreen].forEach(x=>x.classList.add("hidden"));screen.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function setStep(step){$("#details-step").classList.toggle("hidden",step!==1);$("#appearance-step").classList.toggle("hidden",step!==2);$("#step-dot-1").classList.toggle("active",step===1);$("#step-dot-2").classList.toggle("active",step===2);}
+$("#begin-button").addEventListener("click",()=>showScreen(creatorScreen));
+$("#back-button").addEventListener("click",()=>showScreen(welcomeScreen));
+$("#details-back").addEventListener("click",()=>{setStep(1);updateDetailsPreview();});
+$("#edit-character").addEventListener("click",()=>{showScreen(creatorScreen);setStep(1);});
+$("#restart-button").addEventListener("click",()=>{form.reset();characterType="oc";document.querySelectorAll("[data-character-type]").forEach(b=>{let on=b.dataset.characterType==="oc";b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});ocFields.classList.remove("hidden");canonFields.classList.add("hidden");$("#character-name").required=true;$("#character-age").required=true;Object.assign(appearance,{skin:"#d8b99e",face:"oval",hairStyle:"long",hairColour:"#c7d2dc",hairName:"Silver",eyeColour:"#62b5e8",eyeName:"Blue",outfit:"everyday",outfitName:"Everyday elven clothing"});renderOptions();updateAllPreviews();setStep(1);showScreen(welcomeScreen);});
+document.querySelectorAll("[data-character-type]").forEach(button=>button.addEventListener("click",()=>{characterType=button.dataset.characterType;document.querySelectorAll("[data-character-type]").forEach(b=>{const on=b===button;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});ocFields.classList.toggle("hidden",characterType!=="oc");canonFields.classList.toggle("hidden",characterType!=="canon");$("#character-name").required=characterType==="oc";$("#character-age").required=characterType==="oc";updateDetailsPreview();}));
+function getDetails(){const d=new FormData(form);if(characterType==="canon")return{type:"canon",name:String(d.get("canonCharacter")||"Sophie Foster"),age:"—",birthday:"",pronouns:"—",family:"",schoolYear:"",home:"",personality:""};return{type:"oc",name:String(d.get("name")||"").trim(),age:String(d.get("age")||""),birthday:String(d.get("birthday")||""),pronouns:String(d.get("pronouns")||"").trim(),family:String(d.get("family")||"").trim(),schoolYear:String(d.get("schoolYear")||""),home:String(d.get("home")||"").trim(),personality:String(d.get("personality")||"").trim()};}
+function selectedOutfit(){if(appearance.outfit==="uniform"){const info=levels[draft?.schoolYear];return info?info.uniform:"Foxfire uniform";}return appearance.outfitName;}
+function getLook(){return{...appearance,outfitName:selectedOutfit()};}
+function applyAvatar(el){if(!el)return;el.style.setProperty("--skin",appearance.skin);el.style.setProperty("--hair-colour",appearance.hairColour);el.style.setProperty("--eye-colour",appearance.eyeColour);el.dataset.hairStyle=appearance.hairStyle;el.dataset.face=appearance.face;el.dataset.outfit=appearance.outfit;el.dataset.level=draft?.schoolYear||"";}
+function updateDetailsPreview(){const d=getDetails();$("#details-preview-name").textContent=d.name||"Your character";$("#details-preview-type").textContent=d.type==="canon"?"Established character":"Original character";$("#details-preview-age").textContent=d.age||"—";$("#details-preview-level").textContent=d.schoolYear||"—";const select=$("#school-year"),opt=select.options[select.selectedIndex];$("#school-level-info").textContent=opt?.dataset?.ages?opt.dataset.ages+" years old · "+opt.dataset.tier+" Tier":"Choose a Foxfire level to see its age range.";draft=d;applyAvatar($("#details-avatar"));}
+function updateStudio(){applyAvatar($("#studio-avatar"));$("#studio-name").textContent=draft?.name||"Your character";$("#studio-level").textContent=draft?.schoolYear?draft.schoolYear+" · "+(levels[draft.schoolYear]?.ages||""):"Not attending Foxfire";$("#appearance-summary").textContent=[appearance.hairName+" "+hairstyles.find(x=>x[1]===appearance.hairStyle)[0]+" hair",appearance.eyeName+" eyes",selectedOutfit()].join(" · ");}
+function updateAllPreviews(){applyAvatar($("#details-avatar"));updateDetailsPreview();updateStudio();}
+function makeSwatches(target,items,active,getValue,onPick){const root=$(target);root.replaceChildren();items.forEach(([label,value])=>{const b=document.createElement("button");b.type="button";b.className="swatch-option";b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",String(active()===value));b.title=label;const dot=document.createElement("span");dot.className="swatch-dot";dot.style.background=value;b.append(dot);const caption=document.createElement("span");caption.textContent=label;b.append(caption);b.addEventListener("click",()=>{onPick(label,value);renderOptions();updateAllPreviews();});root.append(b);});}
+function makeTiles(target,items,active,onPick,kind){const root=$(target);root.replaceChildren();items.forEach(([label,value])=>{const b=document.createElement("button");b.type="button";b.className="visual-option "+(kind||"");b.setAttribute("aria-pressed",String(active()===value));const art=document.createElement("span");art.className="option-art "+(kind==="hair"?"hair-art":kind==="face"?"face-art":"outfit-art");art.dataset.style=value;if(kind==="outfit"){art.dataset.outfit=value;art.style.setProperty("--tile-colour",({everyday:"#547d8b",uniform:"#9eb5c7",formal:"#8272a6",blackswan:"#344b58",neverseen:"#69465e",travel:"#806b4d"})[value]);}b.append(art);const text=document.createElement("span");text.textContent=label;b.append(text);b.addEventListener("click",()=>{onPick(label,value);renderOptions();updateAllPreviews();});root.append(b);});}
+function renderOptions(){makeSwatches("#skin-options",skinTones,()=>appearance.skin,(l,v)=>{appearance.skin=v;},()=>{});makeTiles("#face-options",faceShapes,()=>appearance.face,(l,v)=>{appearance.face=v;}, "face");makeTiles("#hair-style-options",hairstyles,()=>appearance.hairStyle,(l,v)=>{appearance.hairStyle=v;},"hair");makeSwatches("#hair-colour-options",hairColours,()=>appearance.hairColour,(l,v)=>{appearance.hairName=l;appearance.hairColour=v;});makeSwatches("#eye-colour-options",eyeColours,()=>appearance.eyeColour,(l,v)=>{appearance.eyeName=l;appearance.eyeColour=v;});const level=draft?.schoolYear||"";const uniformLabel=level?(levels[level]?.uniform||"Foxfire uniform")+" · "+level:"Foxfire uniform · choose a level first";const available=outfits.filter(x=>x[1]!=="uniform");if(level)available.splice(1,0,[uniformLabel,"uniform"]);makeTiles("#outfit-options",available,()=>appearance.outfit,(l,v)=>{appearance.outfit=v;appearance.outfitName=v==="uniform"?(levels[level]?.uniform||"Foxfire uniform"):l;},"outfit");}
+document.querySelectorAll(".category-tab").forEach(b=>b.addEventListener("click",()=>{currentCategory=b.dataset.category;document.querySelectorAll(".category-tab").forEach(t=>t.classList.toggle("active",t===b));document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("hidden",p.dataset.panel!==currentCategory));}));
+form.addEventListener("input",updateDetailsPreview);form.addEventListener("change",()=>{updateDetailsPreview();if($("#school-year").value&&appearance.outfit==="uniform"){appearance.outfitName=levels[$("#school-year").value]?.uniform||"Foxfire uniform";}if(!$("#school-year").value&&appearance.outfit==="uniform"){appearance.outfit="everyday";appearance.outfitName="Everyday elven clothing";}if(!$("#appearance-step").classList.contains("hidden")){renderOptions();updateStudio();}});
+form.addEventListener("submit",e=>{e.preventDefault();draft=getDetails();if(draft.type==="oc"&&(!draft.name||!draft.age)){$("#status-message").textContent="Add a character name and age before continuing.";return;}setStep(2);renderOptions();updateStudio();});
+$("#finish-character").addEventListener("click",()=>{const character={...draft,appearance:{...appearance,outfitName:selectedOutfit()}};try{localStorage.setItem("beyondTheLostCities.character",JSON.stringify(character));}catch{$("#appearance-summary").textContent="Browser storage is unavailable; character can still be viewed for this session.";}showSavedCharacter(character);showScreen(savedScreen);});
+function addDetail(root,label,value){if(!value)return;const p=document.createElement("p"),strong=document.createElement("strong");strong.textContent=label+": ";p.append(strong,document.createTextNode(value));root.append(p);}
+function showSavedCharacter(character){draft=character;Object.assign(appearance,character.appearance||{});applyAvatar($("#saved-avatar"));$("#saved-heading").textContent=character.name+" — your story begins.";$("#saved-description").textContent=character.type==="canon"?"You have chosen to play as "+character.name+".":"Your original character has been created.";const box=$("#saved-details");box.replaceChildren();addDetail(box,"Character",character.name);addDetail(box,"Type",character.type==="canon"?"Established character":"Original character");addDetail(box,"Age",character.age);addDetail(box,"Birthday",character.birthday);addDetail(box,"Pronouns",character.pronouns);addDetail(box,"Family",character.family);addDetail(box,"Foxfire level",character.schoolYear);addDetail(box,"Level age range",levels[character.schoolYear]?.ages||"");addDetail(box,"Home",character.home);addDetail(box,"Personality",character.personality);addDetail(box,"Hair",appearance.hairName+" · "+appearance.hairStyle);addDetail(box,"Eyes",appearance.eyeName);addDetail(box,"Outfit",selectedOutfit());}
+renderOptions();updateDetailsPreview();

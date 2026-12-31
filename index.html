@@ -1,190 +1,24 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101522">
-  <meta name="description" content="Keeper of the Lost Cities: Beyond the Lost Cities — an open-world RPG.">
-  <title>Beyond the Lost Cities</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="background-glow" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#" aria-label="Beyond the Lost Cities home">
-      <span class="wordmark-mark">✧</span>
-      <span>BEYOND THE LOST CITIES</span>
-    </a>
-    <span class="build-label">EARLY DEVELOPMENT</span>
-  </header>
-
-  <main>
-    <section class="hero" id="welcome-screen">
-      <p class="eyebrow">A KEEPER OF THE LOST CITIES RPG</p>
-      <h1>Your story<br><span>has yet to be written.</span></h1>
-      <p class="hero-copy">Explore the Lost Cities, find your place in the elven world, and uncover what lies beyond everything you know.</p>
-      <button class="primary-button" id="begin-button" type="button">Begin your story <span aria-hidden="true">→</span></button>
-      <p class="small-note">Prototype build · Character creation is the first playable feature</p>
-    </section>
-
-    <section class="creator hidden" id="creator-screen" aria-labelledby="creator-title">
-      <div class="section-heading">
-        <p class="eyebrow">CHARACTER CREATION</p>
-        <h2 id="creator-title">Who will you be?</h2>
-        <p>Start with a character from the Lost Cities or create someone entirely your own.</p>
-      </div>
-
-      <div class="choice-grid">
-        <button class="choice-card selected" type="button" data-character-type="oc" aria-pressed="true">
-          <span class="choice-icon">✧</span>
-          <span class="choice-title">Create an original character</span>
-          <span class="choice-description">Build your own elf, choose their background, and decide where their story begins.</span>
-        </button>
-        <button class="choice-card" type="button" data-character-type="canon" aria-pressed="false">
-          <span class="choice-icon">◇</span>
-          <span class="choice-title">Play as an established character</span>
-          <span class="choice-description">Step into the shoes of someone who already has a place in the Lost Cities.</span>
-        </button>
-      </div>
-
-      <form id="character-form" class="character-layout">
-        <div class="form-panel">
-          <div id="oc-fields">
-            <div class="form-section">
-              <h3>Basics</h3>
-              <div class="field">
-                <label for="character-name">Character name</label>
-                <input id="character-name" name="name" maxlength="32" placeholder="What are they called?" required>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="character-age">Age</label>
-                  <input id="character-age" name="age" type="number" min="1" max="999" placeholder="Age" required>
-                </div>
-                <div class="field">
-                  <label for="character-birthday">Birthday</label>
-                  <input id="character-birthday" name="birthday" type="date">
-                </div>
-              </div>
-              <div class="field">
-                <label for="character-pronouns">Pronouns</label>
-                <input id="character-pronouns" name="pronouns" maxlength="32" placeholder="e.g. she/her, he/him, they/them">
-              </div>
-            </div>
-
-            <div class="form-section">
-              <h3>Appearance</h3>
-              <div class="field-row">
-                <div class="field"><label for="hair-colour">Hair colour</label><select id="hair-colour" name="hairColour"><option value="">Choose a colour</option><option>Silver</option><option>Blonde</option><option>Golden blonde</option><option>Brown</option><option>Dark brown</option><option>Black</option><option>Red</option><option>Auburn</option><option>White</option><option>Blue</option><option>Purple</option><option>Other fantasy colour</option></select></div>
-                <div class="field"><label for="hair-style">Hair style</label><select id="hair-style" name="hairStyle"><option value="">Choose a style</option><option>Long straight</option><option>Long wavy</option><option>Short</option><option>Curly</option><option>Braided</option><option>Ponytail</option><option>Messy / tousled</option></select></div>
-              </div>
-              <div class="field-row">
-                <div class="field"><label for="eye-colour">Eye colour</label><select id="eye-colour" name="eyeColour"><option value="">Choose a colour</option><option>Blue</option><option>Green</option><option>Brown</option><option>Hazel</option><option>Grey</option><option>Amber</option><option>Violet</option><option>Silver</option><option>Other</option></select></div>
-                <div class="field"><label for="clothing-style">Clothing style</label><select id="clothing-style" name="clothingStyle"><option value="">Choose a style</option><option>Foxfire uniform</option><option>Everyday elven clothing</option><option>Formal / Council attire</option><option>Black Swan-inspired outfit</option><option>Neverseen-inspired outfit</option><option>Travelling clothes</option></select></div>
-              </div>
-            </div>
-            <div class="form-section">
-              <h3>Life in the Lost Cities</h3>
-              <div class="field">
-                <label for="family">Family / household</label>
-                <input id="family" name="family" maxlength="80" placeholder="Family name or background">
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="school-year">Foxfire level</label>
-                  <select id="school-year" name="schoolYear">
-                    <option value="">Not decided / not attending</option>
-                    <optgroup label="Basic Tier">
-                      <option value="Level 1 — Gremlin" data-tier="Basic" data-ages="11–12" data-notes="No ability required; Keefe skipped this level.">Level 1 — Gremlin (11–12)</option>
-                      <option value="Level 2 — Halcyon / Helicon" data-tier="Basic" data-ages="12–13" data-notes="Sophie’s starting level in Book 1.">Level 2 — Halcyon / Helicon (12–13)</option>
-                      <option value="Level 3 — Mastodon" data-tier="Basic" data-ages="13–14" data-notes="Includes classes like Agriculture.">Level 3 — Mastodon (13–14)</option>
-                      <option value="Level 4 — Dragon" data-tier="Basic" data-ages="14–15" data-notes="Ability-detection milestone; talentless students leave.">Level 4 — Dragon (14–15)</option>
-                      <option value="Level 5 — Saber-Toothed Tiger" data-tier="Basic" data-ages="15–16" data-notes="No additional note.">Level 5 — Saber-Toothed Tiger (15–16)</option>
-                      <option value="Level 6 — Yeti" data-tier="Basic" data-ages="16–17" data-notes="Final Basic level.">Level 6 — Yeti (16–17)</option>
-                    </optgroup>
-                    <optgroup label="Elite Tier">
-                      <option value="Level 7 — Flareadon" data-tier="Elite" data-ages="17–18" data-notes="Gold Tower dorms and a gold cape.">Level 7 — Flareadon (17–18)</option>
-                      <option value="Level 8 — Unicorn" data-tier="Elite" data-ages="18–19" data-notes="Silver Tower dorms and a silver cape.">Level 8 — Unicorn (18–19)</option>
-                    </optgroup>
-                  </select>                </div>
-                <div class="field">
-                  <label for="home">Home</label>
-                  <input id="home" name="home" maxlength="60" placeholder="Where do they live?">
-                </div>
-              </div>
-              <div class="field">
-                <label for="personality">Personality</label>
-                <textarea id="personality" name="personality" rows="3" maxlength="400" placeholder="A few words about them..."></textarea>
-              </div>
-            </div>
-          </div>
-
-          <div id="canon-fields" class="hidden">
-            <div class="form-section">
-              <h3>Choose your character</h3>
-              <div class="field">
-                <label for="canon-character">Established character</label>
-                <select id="canon-character" name="canonCharacter">
-                  <optgroup label="Black Swan">
-                    <option>Sophie Foster</option><option>Keefe Sencen</option><option>Dex Dizznee</option><option>Wylie Endal</option><option>Prentice Endal</option><option>Tiergan</option><option>Juline Dizznee</option><option>Kesler Dizznee</option>
-                  </optgroup>
-                  <optgroup label="Neverseen">
-                    <option>Gisela Sencen</option><option>Fintan Pyren</option><option>Gethen</option><option>Alvar Vacker</option><option>Brant</option><option>Vespera</option><option>Ruy</option><option>Umber</option>
-                  </optgroup>
-                  <optgroup label="The Council">
-                    <option>Oralie</option><option>Terik</option><option>Emery</option><option>Alina</option><option>Kenric</option><option>Bronte</option>
-                  </optgroup>
-                  <optgroup label="Other Lost Cities characters">
-                    <option>Fitz Vacker</option><option>Biana Vacker</option><option>Tam Song</option><option>Linh Song</option><option>Marella Redek</option><option>Stina Heks</option><option>Elwin</option><option>Grady Ruewen</option><option>Edaline Ruewen</option><option>Alden Vacker</option><option>Della Vacker</option>
-                  </optgroup>
-                </select>
-              </div>
-              <p class="helper-text">Choose from characters connected to major groups in the Lost Cities. Some affiliations and loyalties change throughout the story.</p>
-            </div>
-          </div>
-          <div class="form-actions">
-            <button class="secondary-button" id="back-button" type="button">Back</button>
-            <button class="primary-button" type="submit">Save character <span aria-hidden="true">→</span></button>
-          </div>
-          <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
-        </div>
-
-        <aside class="preview-panel">
-          <p class="eyebrow">CHARACTER PREVIEW</p>
-          <div class="avatar-placeholder" id="preview-avatar" aria-label="Character appearance preview"><div class="avatar-hair"></div><div class="avatar-face"><span class="avatar-eyes"></span></div><div class="avatar-body"></div></div>
-          <h3 id="preview-name">Your character</h3>
-          <p id="preview-type" class="preview-subtitle">Original character</p>
-          <div class="preview-appearance" id="preview-appearance">Choose appearance options to customise your character.</div>
-          <div class="preview-divider"></div>
-          <dl>
-            <div><dt>Age</dt><dd id="preview-age">—</dd></div>
-            <div><dt>Pronouns</dt><dd id="preview-pronouns">—</dd></div>
-            <div><dt>Foxfire</dt><dd id="preview-school">—</dd></div>
-            <div><dt>Home</dt><dd id="preview-home">—</dd></div>
-          </dl>
-          <p class="preview-footnote">Your character is saved in this browser for this prototype.</p>
-        </aside>
-      </form>
-    </section>
-
-    <section class="saved-screen hidden" id="saved-screen">
-      <p class="eyebrow">CHARACTER CREATED</p>
-      <div class="success-mark">✧</div>
-      <div class="finished-character">
-        <div class="avatar-placeholder finished-avatar" id="saved-avatar" aria-label="Created character portrait"><div class="avatar-hair"></div><div class="avatar-face"><span class="avatar-eyes"></span></div><div class="avatar-body"></div></div>
-        <div class="finished-details" id="saved-details"></div>
-      </div>
-      <h2 id="saved-heading">Your story begins.</h2>
-      <p id="saved-description"></p>
-      <div class="saved-actions">
-        <button class="primary-button" id="edit-character" type="button">Edit character</button>
-        <button class="secondary-button" id="restart-button" type="button">Start over</button>
-      </div>
-      <p class="small-note">Exploration and the 3D world are future development milestones.</p>
-    </section>
-  </main>
-
-  <footer><span>BEYOND THE LOST CITIES</span><span>Fan-made, unofficial project</span></footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><meta name="description" content="Keeper of the Lost Cities: Beyond the Lost Cities — an open-world RPG."><title>Beyond the Lost Cities</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="background-glow" aria-hidden="true"></div><header class="topbar"><a class="wordmark" href="#"><span class="wordmark-mark">✧</span><span>BEYOND THE LOST CITIES</span></a><span class="build-label">EARLY DEVELOPMENT</span></header>
+<main>
+<section class="hero" id="welcome-screen"><p class="eyebrow">A KEEPER OF THE LOST CITIES RPG</p><h1>Your story<br><span>has yet to be written.</span></h1><p class="hero-copy">Explore the Lost Cities, find your place in the elven world, and uncover what lies beyond everything you know.</p><button class="primary-button" id="begin-button">Begin your story <span>→</span></button><p class="small-note">Prototype build · Character creation is the first playable feature</p></section>
+<section class="creator hidden" id="creator-screen"><div class="section-heading"><p class="eyebrow">CHARACTER CREATION</p><h2 id="creator-title">Who will you be?</h2><p>Start with a character from the Lost Cities or create someone entirely your own.</p></div>
+<div class="choice-grid"><button class="choice-card selected" type="button" data-character-type="oc" aria-pressed="true"><span class="choice-icon">✧</span><span class="choice-title">Create an original character</span><span class="choice-description">Build your own elf, choose their background, and decide where their story begins.</span></button><button class="choice-card" type="button" data-character-type="canon" aria-pressed="false"><span class="choice-icon">◇</span><span class="choice-title">Play as an established character</span><span class="choice-description">Step into the shoes of someone who already has a place in the Lost Cities.</span></button></div>
+<div class="step-indicator"><span class="step-dot active" id="step-dot-1">1</span><span>Character details</span><i></i><span class="step-dot" id="step-dot-2">2</span><span>Appearance</span></div>
+<section id="details-step"><form id="character-form" class="character-layout"><div class="form-panel">
+<div id="oc-fields"><div class="form-section"><h3>Basics</h3><div class="field"><label for="character-name">Character name</label><input id="character-name" name="name" maxlength="32" placeholder="What are they called?" required></div><div class="field-row"><div class="field"><label for="character-age">Age</label><input id="character-age" name="age" type="number" min="1" max="999" placeholder="Age" required></div><div class="field"><label for="character-birthday">Birthday</label><input id="character-birthday" name="birthday" type="date"></div></div><div class="field"><label for="character-pronouns">Pronouns</label><input id="character-pronouns" name="pronouns" maxlength="32" placeholder="e.g. she/her, he/him, they/them"></div></div>
+<div class="form-section"><h3>Life in the Lost Cities</h3><div class="field"><label for="family">Family / household</label><input id="family" name="family" maxlength="80" placeholder="Family name or background"></div><div class="field-row"><div class="field"><label for="school-year">Foxfire level</label><select id="school-year" name="schoolYear"><option value="">Not decided / not attending</option><optgroup label="Basic Tier"><option value="Level 1" data-tier="Basic" data-ages="11–12">Level 1 (11–12)</option><option value="Level 2" data-tier="Basic" data-ages="12–13">Level 2 (12–13)</option><option value="Level 3" data-tier="Basic" data-ages="13–14">Level 3 (13–14)</option><option value="Level 4" data-tier="Basic" data-ages="14–15">Level 4 (14–15)</option><option value="Level 5" data-tier="Basic" data-ages="15–16">Level 5 (15–16)</option><option value="Level 6" data-tier="Basic" data-ages="16–17">Level 6 (16–17)</option></optgroup><optgroup label="Elite Tier"><option value="Level 7" data-tier="Elite" data-ages="17–18">Level 7 (17–18)</option><option value="Level 8" data-tier="Elite" data-ages="18–19">Level 8 (18–19)</option></optgroup></select><p class="helper-text" id="school-level-info">Choose a level to see its typical age range.</p></div><div class="field"><label for="home">Home</label><input id="home" name="home" maxlength="60" placeholder="Where do they live?"></div></div><div class="field"><label for="personality">Personality</label><textarea id="personality" name="personality" rows="3" maxlength="400" placeholder="A few words about them..."></textarea></div></div></div>
+<div id="canon-fields" class="hidden"><div class="form-section"><h3>Choose your character</h3><div class="field"><label for="canon-character">Established character</label><select id="canon-character" name="canonCharacter"><optgroup label="Black Swan"><option>Sophie Foster</option><option>Keefe Sencen</option><option>Dex Dizznee</option><option>Wylie Endal</option><option>Prentice Endal</option><option>Tiergan</option><option>Juline Dizznee</option><option>Kesler Dizznee</option></optgroup><optgroup label="Neverseen"><option>Gisela Sencen</option><option>Fintan Pyren</option><option>Gethen</option><option>Alvar Vacker</option><option>Brant</option><option>Vespera</option><option>Ruy</option><option>Umber</option></optgroup><optgroup label="The Council"><option>Oralie</option><option>Terik</option><option>Emery</option><option>Alina</option><option>Kenric</option><option>Bronte</option></optgroup><optgroup label="Other Lost Cities characters"><option>Fitz Vacker</option><option>Biana Vacker</option><option>Tam Song</option><option>Linh Song</option><option>Marella Redek</option><option>Stina Heks</option><option>Elwin</option><option>Grady Ruewen</option><option>Edaline Ruewen</option><option>Alden Vacker</option><option>Della Vacker</option></optgroup></select></div><p class="helper-text">You can customise their appearance in the next step.</p></div></div>
+<div class="form-actions"><button class="secondary-button" id="back-button" type="button">Back</button><button class="primary-button" type="submit">Continue to appearance <span>→</span></button></div><p class="status-message" id="status-message" role="status" aria-live="polite"></p></div>
+<aside class="preview-panel"><p class="eyebrow">LIVE PREVIEW</p><div class="avatar-placeholder" id="details-avatar"><div class="avatar-hair"></div><div class="avatar-head"><div class="avatar-face"><span class="avatar-eyes"></span></div></div><div class="avatar-neck"></div><div class="avatar-torso"><span class="avatar-cape"></span></div><div class="avatar-arm left"></div><div class="avatar-arm right"></div><div class="avatar-legs"></div></div><h3 id="details-preview-name">Your character</h3><p class="preview-subtitle" id="details-preview-type">Original character</p><dl><div><dt>Age</dt><dd id="details-preview-age">—</dd></div><div><dt>Foxfire</dt><dd id="details-preview-level">—</dd></div></dl></aside></form></section>
+<section id="appearance-step" class="hidden"><div class="appearance-heading"><div><p class="eyebrow">APPEARANCE STUDIO</p><h2>Make them yours.</h2><p>Choose each feature visually. Your character updates as you go.</p></div><button class="secondary-button" id="details-back" type="button">← Character details</button></div>
+<div class="studio-layout"><div class="studio-options"><div class="category-tabs" role="tablist"><button class="category-tab active" data-category="face" type="button">Face</button><button class="category-tab" data-category="hair" type="button">Hair</button><button class="category-tab" data-category="eyes" type="button">Eyes</button><button class="category-tab" data-category="outfit" type="button">Outfit</button></div>
+<div class="option-category" data-panel="face"><h3>Skin tone</h3><div class="swatch-grid" id="skin-options"></div><h3>Face shape</h3><div class="visual-grid" id="face-options"></div></div>
+<div class="option-category hidden" data-panel="hair"><h3>Hairstyle</h3><div class="visual-grid" id="hair-style-options"></div><h3>Hair colour</h3><div class="swatch-grid" id="hair-colour-options"></div></div>
+<div class="option-category hidden" data-panel="eyes"><h3>Eye colour</h3><div class="swatch-grid" id="eye-colour-options"></div></div>
+<div class="option-category hidden" data-panel="outfit"><h3>Clothing</h3><p class="helper-text">Uniforms are filtered by the Foxfire level selected in Character Details.</p><div class="visual-grid outfit-grid" id="outfit-options"></div></div></div>
+<aside class="studio-preview"><p class="eyebrow">CHARACTER PREVIEW</p><div class="avatar-placeholder full-avatar" id="studio-avatar"><div class="avatar-hair"></div><div class="avatar-head"><div class="avatar-face"><span class="avatar-eyes"></span></div></div><div class="avatar-neck"></div><div class="avatar-torso"><span class="avatar-cape"></span></div><div class="avatar-arm left"></div><div class="avatar-arm right"></div><div class="avatar-legs"></div></div><h3 id="studio-name">Your character</h3><p class="preview-subtitle" id="studio-level">Not attending Foxfire</p><div class="selection-summary" id="appearance-summary"></div><button class="primary-button finish-button" id="finish-character" type="button">Finish character <span>→</span></button></aside></div></section>
+</section>
+<section class="saved-screen hidden" id="saved-screen"><p class="eyebrow">CHARACTER CREATED</p><div class="success-mark">✧</div><div class="completed-layout"><div class="completed-figure"><div class="avatar-placeholder full-avatar completed-avatar" id="saved-avatar"><div class="avatar-hair"></div><div class="avatar-head"><div class="avatar-face"><span class="avatar-eyes"></span></div></div><div class="avatar-neck"></div><div class="avatar-torso"><span class="avatar-cape"></span></div><div class="avatar-arm left"></div><div class="avatar-arm right"></div><div class="avatar-legs"></div></div></div><div class="completed-info"><h2 id="saved-heading">Your story begins.</h2><p id="saved-description"></p><div id="saved-details"></div></div></div><div class="saved-actions"><button class="primary-button" id="edit-character" type="button">Edit character</button><button class="secondary-button" id="restart-button" type="button">Start over</button></div><p class="small-note">Exploration and the 3D world are future development milestones.</p></section>
+</main><footer><span>BEYOND THE LOST CITIES</span><span>Fan-made, unofficial project</span></footer><script src="app.js"></script></body></html>
