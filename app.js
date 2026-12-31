@@ -91,6 +91,14 @@ function updatePreview() {
   $("#preview-age").textContent = character.age || "—";
   $("#preview-pronouns").textContent = character.pronouns || "—";
   $("#preview-school").textContent = character.schoolYear || "—";
+  const levelSelect = $("#school-year");
+  const levelOption = levelSelect.options[levelSelect.selectedIndex];
+  const levelInfo = $("#school-level-info");
+  if (levelInfo && character.type === "oc") {
+    levelInfo.textContent = levelOption && levelOption.dataset.tier
+      ? levelOption.dataset.tier + " Tier · Typical ages " + levelOption.dataset.ages + " · " + levelOption.dataset.notes
+      : "Foxfire has six Basic levels and two Elite levels.";
+  }
   $("#preview-home").textContent = character.home || "—";
   applyAvatar($("#preview-avatar"), character);
   const looks = [character.hairColour, character.hairStyle, character.eyeColour, character.clothingStyle].filter(Boolean);
