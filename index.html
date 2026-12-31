@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Keeper of the Lost Cities: Beyond the Lost Cities — an open-world RPG.">
+  <title>Beyond the Lost Cities</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Beyond the Lost Cities home">
+      <span class="wordmark-mark">✧</span>
+      <span>BEYOND THE LOST CITIES</span>
+    </a>
+    <span class="build-label">EARLY DEVELOPMENT</span>
+  </header>
+
+  <main>
+    <section class="hero" id="welcome-screen">
+      <p class="eyebrow">A KEEPER OF THE LOST CITIES RPG</p>
+      <h1>Your story<br><span>has yet to be written.</span></h1>
+      <p class="hero-copy">Explore the Lost Cities, find your place in the elven world, and uncover what lies beyond everything you know.</p>
+      <button class="primary-button" id="begin-button" type="button">Begin your story <span aria-hidden="true">→</span></button>
+      <p class="small-note">Prototype build · Character creation is the first playable feature</p>
+    </section>
+
+    <section class="creator hidden" id="creator-screen" aria-labelledby="creator-title">
+      <div class="section-heading">
+        <p class="eyebrow">CHARACTER CREATION</p>
+        <h2 id="creator-title">Who will you be?</h2>
+        <p>Start with a character from the Lost Cities or create someone entirely your own.</p>
+      </div>
+
+      <div class="choice-grid">
+        <button class="choice-card selected" type="button" data-character-type="oc" aria-pressed="true">
+          <span class="choice-icon">✧</span>
+          <span class="choice-title">Create an original character</span>
+          <span class="choice-description">Build your own elf, choose their background, and decide where their story begins.</span>
+        </button>
+        <button class="choice-card" type="button" data-character-type="canon" aria-pressed="false">
+          <span class="choice-icon">◇</span>
+          <span class="choice-title">Play as an established character</span>
+          <span class="choice-description">Step into the shoes of someone who already has a place in the Lost Cities.</span>
+        </button>
+      </div>
+
+      <form id="character-form" class="character-layout">
+        <div class="form-panel">
+          <div id="oc-fields">
+            <div class="form-section">
+              <h3>Basics</h3>
+              <div class="field">
+                <label for="character-name">Character name</label>
+                <input id="character-name" name="name" maxlength="32" placeholder="What are they called?" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="character-age">Age</label>
+                  <input id="character-age" name="age" type="number" min="1" max="999" placeholder="Age" required>
+                </div>
+                <div class="field">
+                  <label for="character-birthday">Birthday</label>
+                  <input id="character-birthday" name="birthday" type="date">
+                </div>
+              </div>
+              <div class="field">
+                <label for="character-pronouns">Pronouns</label>
+                <input id="character-pronouns" name="pronouns" maxlength="32" placeholder="e.g. she/her, he/him, they/them">
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Appearance</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="hair">Hair</label>
+                  <input id="hair" name="hair" maxlength="40" placeholder="Colour / style">
+                </div>
+                <div class="field">
+                  <label for="eyes">Eyes</label>
+                  <input id="eyes" name="eyes" maxlength="40" placeholder="Colour">
+                </div>
+              </div>
+              <div class="field">
+                <label for="clothing">Typical clothing</label>
+                <input id="clothing" name="clothing" maxlength="80" placeholder="What do they usually wear?">
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Life in the Lost Cities</h3>
+              <div class="field">
+                <label for="family">Family / household</label>
+                <input id="family" name="family" maxlength="80" placeholder="Family name or background">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="school-year">Foxfire year</label>
+                  <select id="school-year" name="schoolYear">
+                    <option value="">Not decided / not attending</option>
+                    <option>First year</option><option>Second year</option><option>Third year</option>
+                    <option>Fourth year</option><option>Fifth year</option><option>Sixth year</option>
+                    <option>Seventh year</option><option>Eighth year</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="home">Home</label>
+                  <input id="home" name="home" maxlength="60" placeholder="Where do they live?">
+                </div>
+              </div>
+              <div class="field">
+                <label for="personality">Personality</label>
+                <textarea id="personality" name="personality" rows="3" maxlength="400" placeholder="A few words about them..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div id="canon-fields" class="hidden">
+            <div class="form-section">
+              <h3>Choose your character</h3>
+              <div class="field">
+                <label for="canon-character">Established character</label>
+                <select id="canon-character" name="canonCharacter">
+                  <option value="Sophie Foster">Sophie Foster</option>
+                  <option value="Keefe Sencen">Keefe Sencen</option>
+                  <option value="Fitz Vacker">Fitz Vacker</option>
+                  <option value="Biana Vacker">Biana Vacker</option>
+                  <option value="Dex Dizznee">Dex Dizznee</option>
+                  <option value="Tam Song">Tam Song</option>
+                  <option value="Linh Song">Linh Song</option>
+                  <option value="Other">Other / add later</option>
+                </select>
+              </div>
+              <p class="helper-text">This is an initial selection list. More established characters and their story-specific details will be added as development continues.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="secondary-button" id="back-button" type="button">Back</button>
+            <button class="primary-button" type="submit">Save character <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="preview-panel">
+          <p class="eyebrow">CHARACTER PREVIEW</p>
+          <div class="avatar-placeholder"><span>✧</span></div>
+          <h3 id="preview-name">Your character</h3>
+          <p id="preview-type" class="preview-subtitle">Original character</p>
+          <div class="preview-divider"></div>
+          <dl>
+            <div><dt>Age</dt><dd id="preview-age">—</dd></div>
+            <div><dt>Pronouns</dt><dd id="preview-pronouns">—</dd></div>
+            <div><dt>Foxfire</dt><dd id="preview-school">—</dd></div>
+            <div><dt>Home</dt><dd id="preview-home">—</dd></div>
+          </dl>
+          <p class="preview-footnote">Your character is saved in this browser for this prototype.</p>
+        </aside>
+      </form>
+    </section>
+
+    <section class="saved-screen hidden" id="saved-screen">
+      <p class="eyebrow">CHARACTER CREATED</p>
+      <div class="success-mark">✧</div>
+      <h2 id="saved-heading">Your story begins.</h2>
+      <p id="saved-description"></p>
+      <div class="saved-actions">
+        <button class="primary-button" id="edit-character" type="button">Edit character</button>
+        <button class="secondary-button" id="restart-button" type="button">Start over</button>
+      </div>
+      <p class="small-note">Exploration and the 3D world are future development milestones.</p>
+    </section>
+  </main>
+
+  <footer><span>BEYOND THE LOST CITIES</span><span>Fan-made, unofficial project</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
